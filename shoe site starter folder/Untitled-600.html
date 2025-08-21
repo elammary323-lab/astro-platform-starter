@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoe Brand – Shop Comfort & Style</title>
+  <meta name="description" content="Modern shoe store. Shop sneakers, formals, runners & casuals. Comfort-first designs and fast checkout." />
+  <style>
+    :root{
+      --bg:#0f172a;--card:#0b1220;--muted:#94a3b8;--text:#e5e7eb;--line:#1f2937;--accent:#e11d48;--accent-2:#be123c;--ok:#22c55e
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#091022);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1140px;margin:0 auto;padding:0 20px}
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:40;background:rgba(11,18,32,.75);backdrop-filter:blur(10px);border-bottom:1px solid rgba(148,163,184,.15)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .brand-badge{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#22c55e,#86efac);display:grid;place-items:center;color:#052b14;font-weight:900}
+    .menu{display:flex;gap:18px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:10px 14px;font-weight:700}
+    .btn-primary{background:var(--accent);color:white;box-shadow:0 8px 24px rgba(225,29,72,.35)}
+    .btn-primary:hover{background:var(--accent-2)}
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(148,163,184,.25)}
+    .cart-btn{position:relative}
+    .cart-count{position:absolute;top:-6px;right:-6px;background:#22c55e;color:#052b14;border-radius:999px;font-size:12px;padding:2px 6px;font-weight:800}
+    /* HERO */
+    header{padding:80px 0 50px}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+    .eyebrow{color:#86efac;text-transform:uppercase;letter-spacing:.15em;font-weight:800;font-size:12px}
+    .title{font-size:46px;line-height:1.05;margin:.3em 0 .2em;font-weight:900}
+    .lead{color:var(--muted);font-size:18px}
+    .hero-card{background:linear-gradient(180deg,rgba(225,29,72,.08),rgba(225,29,72,.03));border:1px solid rgba(225,29,72,.25);border-radius:18px;padding:18px}
+    /* GRID */
+    section{padding:70px 0;border-top:1px solid rgba(148,163,184,.12)}
+    .section-title{font-size:28px;margin:0 0 14px;font-weight:900}
+    .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid rgba(148,163,184,.12);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .card-body{padding:14px;display:grid;gap:8px}
+    .pill{display:inline-block;border:1px solid rgba(148,163,184,.25);color:var(--muted);padding:4px 10px;border-radius:999px;font-size:12px}
+    .price{font-size:20px;font-weight:800}
+    .actions{display:flex;gap:10px;margin-top:6px}
+    select, input[type=number]{background:#091022;border:1px solid rgba(148,163,184,.25);color:var(--text);padding:8px 10px;border-radius:10px;font:inherit}
+    .buy{flex:1}
+    /* MINI CART (drawer) */
+    .overlay{position:fixed;inset:0;background:rgba(2,6,23,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.2s;z-index:45}
+    .overlay.show{opacity:1;pointer-events:auto}
+    .drawer{position:fixed;top:0;right:-420px;width:360px;max-width:90vw;height:100vh;background:#0b1220;border-left:1px solid rgba(148,163,184,.2);box-shadow:-16px 0 40px rgba(0,0,0,.35);transition:.25s;z-index:50;display:flex;flex-direction:column}
+    .drawer.show{right:0}
+    .drawer header{padding:18px;border-bottom:1px solid rgba(148,163,184,.2)}
+    .cart-list{padding:12px;display:grid;gap:12px;overflow:auto;flex:1}
+    .cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;background:#0f192d;border:1px solid rgba(148,163,184,.15);padding:8px;border-radius:12px}
+    .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+    .cart-item .meta{font-size:12px;color:var(--muted)}
+    .cart-footer{border-top:1px solid rgba(148,163,184,.2);padding:14px;display:grid;gap:10px}
+    .row{display:flex;justify-content:space-between;align-items:center}
+    .total{font-size:20px;font-weight:900}
+    .checkout{background:var(--ok);color:#052b14}
+    .remove{background:transparent;border:1px solid rgba(148,163,184,.25);color:var(--muted);border-radius:10px;padding:6px 8px}
+    /* RESPONSIVE */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .menu{display:none}
+    }
+    @media (max-width: 600px){
+      .grid{grid-template-columns:1fr}
+      .title{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><span class="brand-badge">DBS</span> Shoe Brand</div>
+      <div class="menu">
+        <a href="#shop">Shop</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="btn btn-ghost cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount" class="cart-count" style="display:none">0</span></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <div class="container hero">
+      <div>
+        <div class="eyebrow">New arrivals in stock</div>
+        <h1 class="title">Step into comfort. Stay for the style.</h1>
+        <p class="lead">Where style meets comfort—shoes, essentials, and more made just for you.</p>
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#shop">Shop collection</a>
+          <a class="btn btn-ghost" href="#why">Why choose us</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img alt="Shoe hero" src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" />
+      </div>
+    </div>
+  </header>
+
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="container">
+      <h2 class="section-title">Shop the collection</h2>
+      <p class="muted">Add to cart and checkout when ready. Sizes are true-to-fit.</p>
+      <div id="productGrid" class="grid" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="container">
+      <h2 class="section-title">Why choose Shoe Brand?</h2>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="card" style="padding:18px"><span class="pill">Comfort</span><h3>All-day support</h3><p class="muted">Cushioned midsoles, breathable uppers, and flexible outsoles designed for movement.</p></div>
+        <div class="card" style="padding:18px"><span class="pill">Quality</span><h3>Premium materials</h3><p class="muted">Durable leathers, engineered mesh, and recycled components where possible.</p></div>
+        <div class="card" style="padding:18px"><span class="pill">Care</span><h3>30‑day returns</h3><p class="muted">Try them at home. Not a fit? Easy exchanges & returns within 30 days.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Stay in the loop</h2>
+      <p class="muted">Sign up for product drops, style tips, and exclusive offers.</p>
+      <form onsubmit="event.preventDefault(); alert('Thanks! You\'re subscribed.'); this.reset();" style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="email" required placeholder="Email address" style="flex:1;min-width:220px" />
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MINI CART DRAWER -->
+  <div id="overlay" class="overlay" onclick="closeCart()"></div>
+  <aside id="drawer" class="drawer" aria-label="Shopping cart">
+    <header>
+      <div class="row"><strong>🛒 Your Cart</strong><button class="btn btn-ghost" onclick="closeCart()">Close</button></div>
+    </header>
+    <div id="cartList" class="cart-list"></div>
+    <div class="cart-footer">
+      <div class="row"><span class="muted">Items</span><span id="cartItems">0</span></div>
+      <div class="row"><span class="muted">Subtotal</span><span id="cartSubtotal" class="total">$0.00</span></div>
+      <button class="btn btn-primary checkout" onclick="checkout()">Checkout</button>
+      <small class="muted">Demo checkout – connect Stripe/PayPal later.</small>
+    </div>
+  </aside>
+
+  <footer style="padding:40px 0;color:var(--muted);border-top:1px solid rgba(148,163,184,.12)">
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Shoe Brand. All rights reserved.</div>
+      <div>Built with ❤️ by you.</div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Product data ---
+    const products = [
+      {id:'bal-slides', name:'Balenciaga Slides', price:25000.00, img:'https://i.postimg.cc/ZY1Tmnd5/Whats-App-Image.jpg', tag:'Slides', sizes:['40','41','42','43','44','45']},
+      {id:'house-modern-01', name:'House Design', price: 15000.00, img:'https://i.postimg.cc/TwS1DcNz/Whats-App-Image-2025-08-21-at-03-00-37-1cfcc3b9.jpg', tag:'indoor', sizes: ['5','18','20']},
+      {id:'oxford-pro', name:'Oxford Pro', price:110000.00, img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=800&auto=format&fit=crop', tag:'Formal', sizes:['40','41','42','43','44']},
+      {id:'casual-bold', name:'24k', price:4759.00, img:'https://i.postimg.cc/bvLh5XWx/Whats-App-Image-2025-08-21-at-03-00-40-995df509.jpg', tag:'cloth', sizes:['40','41','42','43','44']},
+      {id:'casual-bold', name:'Oraimo Hair Clippers', price:8500.00, img:'https://i.postimg.cc/bwpCGZVT/Whats-App-Image-2025-08-21-at-03-00-40-10305e7b.jpg', tag:'cloth', sizes:['40','41','42','43','44']},
+      {id:'trail-grip', name:'TrailGrip XT', price:98000.00, img:'https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=800&auto=format&fit=crop', tag:'Outdoor', sizes:['40','41','42','43','44','45']},
+      {id:'slip-flex', name:'SlipFlex', price:59000.00, img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop', tag:'Everyday', sizes:['38','39','40','41','42']}
+    ];
+
+    const fmt = new Intl.NumberFormat(undefined,{style:'currency',currency:'NGN'});
+
+    // --- Render products ---
+    const grid = document.getElementById('productGrid');
+    function renderProducts(){
+      grid.innerHTML = products.map(p => `
+        <article class="card">
+          <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+          <div class="card-body">
+            <span class="pill">${p.tag}</span>
+            <h3 style="margin:6px 0 2px">${p.name}</h3>
+            <div class="price">${fmt.format(p.price)}</div>
+            <div class="actions">
+              <select id="size-${p.id}" aria-label="Choose size">
+                ${p.sizes.map(s => `<option value="${s}">EU ${s}</option>`).join('')}
+              </select>
+              <input id="qty-${p.id}" type="number" min="1" value="1" style="width:80px" aria-label="Quantity"/>
+            </div>
+            <div class="actions" style="margin-top:10px">
+              <button class="btn btn-primary buy" onclick="addToCart('${p.id}')">Buy now</button>
+              <button class="btn btn-ghost" onclick="addToCart('${p.id}', true)">Add to cart</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // --- Cart logic ---
+    let cart = JSON.parse(localStorage.getItem('cart-v1')||'[]');
+
+    function saveCart(){
+      localStorage.setItem('cart-v1', JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    function addToCart(id, silent=false){
+      const p = products.find(x=>x.id===id);
+      const size = document.getElementById(`size-${id}`).value;
+      const qty = Math.max(1, parseInt(document.getElementById(`qty-${id}`).value||'1',10));
+      const key = id+':'+size;
+      const existing = cart.find(i=>i.key===key);
+      if(existing){ existing.qty += qty; }
+      else { cart.push({key, id, name:p.name, price:p.price, img:p.img, size, qty}); }
+      saveCart();
+      renderCart();
+      if(!silent) openCart();
+    }
+
+    function removeItem(key){
+      cart = cart.filter(i=>i.key!==key);
+      saveCart();
+      renderCart();
+    }
+
+    function setQty(key, q){
+      const it = cart.find(i=>i.key===key); if(!it) return;
+      it.qty = Math.max(1, parseInt(q||'1',10));
+      saveCart();
+      renderCart();
+    }
+
+    function subtotal(){ return cart.reduce((s,i)=> s + i.price*i.qty, 0); }
+
+    function updateCartCount(){
+      const c = document.getElementById('cartCount');
+      const n = cart.reduce((s,i)=>s+i.qty,0);
+      c.textContent = n; c.style.display = n? 'inline-block':'none';
+      document.getElementById('cartItems').textContent = n;
+      document.getElementById('cartSubtotal').textContent = fmt.format(subtotal());
+    }
+
+    function renderCart(){
+      const list = document.getElementById('cartList');
+      if(cart.length===0){ list.innerHTML = `<p class="muted">Your cart is empty.</p>`; updateCartCount(); return; }
+      list.innerHTML = cart.map(i=> `
+        <div class="cart-item">
+          <img src="${i.img}" alt="${i.name}">
+          <div>
+            <div style="font-weight:700">${i.name}</div>
+            <div class="meta">EU ${i.size} · ${fmt.format(i.price)}</div>
+            <div style="display:flex;gap:8px;margin-top:6px;align-items:center">
+              <label class="muted" for="q-${i.key}">Qty</label>
+              <input id="q-${i.key}" type="number" min="1" value="${i.qty}" style="width:72px" onchange="setQty('${i.key}', this.value)">
+              <button class="remove" onclick="removeItem('${i.key}')">Remove</button>
+            </div>
+          </div>
+          <strong>${fmt.format(i.price*i.qty)}</strong>
+        </div>
+      `).join('');
+      updateCartCount();
+    }
+
+    // --- Drawer controls ---
+    function openCart(){
+      document.getElementById('overlay').classList.add('show');
+      document.getElementById('drawer').classList.add('show');
+    }
+    function closeCart(){
+      document.getElementById('overlay').classList.remove('show');
+      document.getElementById('drawer').classList.remove('show');
+    }
+
+    // --- Checkout placeholder ---
+    function checkout(){
+      const total = fmt.format(subtotal());
+      alert(`Demo checkout
+Items: ${cart.reduce((s,i)=>s+i.qty,0)}
+Total: ${total}
+
+Connect Stripe or PayPal to accept payments.`);
+    }
+
+    // --- Boot ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
